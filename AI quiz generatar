@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Quiz</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+body{
+background:#f5f5f5;
+font-family:Arial,sans-serif;
+}
+
+.container{
+width:80%;
+max-width:700px;
+margin:40px auto;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+h1{
+text-align:center;
+color:#007BFF;
+}
+
+.timer{
+font-size:22px;
+font-weight:bold;
+color:red;
+margin-bottom:20px;
+}
+
+.question{10
+font-size:22px;
+margin:20px 0;
+}
+<form action="/submit" method="POST">
+
+<h3>Question 1: What is Python?</h3>
+<input type="radio" name="q1" value="Programming Language"> Programming Language<br>
+<input type="radio" name="q1" value="Animal"> Animal<br>
+<input type="radio" name="q1" value="Game"> Game<br>
+<input type="radio" name="q1" value="Software"> Software<br><br>
+
+<h3>Question 2: Which keyword is used to define a function in Python?</h3>
+<input type="radio" name="q2" value="def"> def<br>
+<input type="radio" name="q2" value="func"> func<br>
+<input type="radio" name="q2" value="function"> function<br>
+<input type="radio" name="q2" value="define"> define<br><br>
+
+<button type="submit">Submit Quiz</button>
+
+</form>
+.option{
+display:block;
+background:#f0f0f0;
+padding:12px;
+margin:10px 0;
+border-radius:8px;
+cursor:pointer;
+}
+
+.option:hover{
+background:#d9ecff;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+background:#007BFF;
+color:white;
+border:none;
+border-radius:8px;
+font-size:18px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>🤖 AI Quiz</h1>
+
+<div class="timer" id="timer">
+⏱ Time Left : 10:00
+</div>
+
+<form id="quizForm" action="/submit" method="POST">
+
+{% for q in quiz %}
+
+<div class="question">
+
+<b>Question {{ loop.index }} of {{ quiz|length }}</b>
+
+<br><br>
+
+{{ q.question }}
+
+</div>
+
+{% for option in q.options %}
+
+<label class="option">
+
+<input
+type="radio"
+name="q{{ loop.parent.index0 }}"
+value="{{ option }}"
+required>
+
+{{ option }}
+
+</label>
+
+{% endfor %}
+
+<br>
+
+{% endfor %}
+
+<button type="submit">
+
+Next ➜
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+let time=600;
+
+let timer=document.getElementById("timer");
+
+let countdown=setInterval(function(){
+
+let minutes=Math.floor(time/60);
+
+let seconds=time%60;
+
+timer.innerHTML="⏱ Time Left : "+minutes+":"+(seconds<10?"0":"")+seconds;
+
+time--;
+
+if(time<0){
+
+clearInterval(countdown);
+
+alert("Time Over");
+
+document.getElementById("quizForm").submit();
+
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>
